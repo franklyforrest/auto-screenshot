@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "auto-screenshot"
+version = "0.1.0"
+description = "A CLI utility for automated grid-based screenshot capture"
+requires-python = ">=3.10"
+dependencies = [
+    "typer>=0.9.0",
+    "mss>=9.0.0",
+    "pyautogui>=0.9.54",
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+auto-screenshot = "auto_screenshot.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/auto_screenshot"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
